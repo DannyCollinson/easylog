@@ -1,0 +1,924 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>easylog &mdash; easylog 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/easylog-favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Demo" href="demos/DEMO.html" />
+    <link rel="prev" title="easylog" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            easylog
+              <img src="_static/easylog-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">easylog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-easylog">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.EasyLogger"><code class="docutils literal notranslate"><span class="pre">EasyLogger</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.__init__"><code class="docutils literal notranslate"><span class="pre">EasyLogger.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.addFilter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.addFilter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.addHandler"><code class="docutils literal notranslate"><span class="pre">EasyLogger.addHandler()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.add_filters"><code class="docutils literal notranslate"><span class="pre">EasyLogger.add_filters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.add_handlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.add_handlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.callHandlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.callHandlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.critical"><code class="docutils literal notranslate"><span class="pre">EasyLogger.critical()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.debug"><code class="docutils literal notranslate"><span class="pre">EasyLogger.debug()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.error"><code class="docutils literal notranslate"><span class="pre">EasyLogger.error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.exception"><code class="docutils literal notranslate"><span class="pre">EasyLogger.exception()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.fatal"><code class="docutils literal notranslate"><span class="pre">EasyLogger.fatal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.filter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.filter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.findCaller"><code class="docutils literal notranslate"><span class="pre">EasyLogger.findCaller()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.getChild"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getChild()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.getChildren"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getChildren()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.getEffectiveLevel"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getEffectiveLevel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.handle"><code class="docutils literal notranslate"><span class="pre">EasyLogger.handle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.hasHandlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.hasHandlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.info"><code class="docutils literal notranslate"><span class="pre">EasyLogger.info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.isEnabledFor"><code class="docutils literal notranslate"><span class="pre">EasyLogger.isEnabledFor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.log"><code class="docutils literal notranslate"><span class="pre">EasyLogger.log()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.makeRecord"><code class="docutils literal notranslate"><span class="pre">EasyLogger.makeRecord()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.removeFilter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.removeFilter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.removeHandler"><code class="docutils literal notranslate"><span class="pre">EasyLogger.removeHandler()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.setLevel"><code class="docutils literal notranslate"><span class="pre">EasyLogger.setLevel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.set_formatter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.set_formatter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.warn"><code class="docutils literal notranslate"><span class="pre">EasyLogger.warn()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#easylog.EasyLogger.warning"><code class="docutils literal notranslate"><span class="pre">EasyLogger.warning()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.add_filters_to_target"><code class="docutils literal notranslate"><span class="pre">add_filters_to_target()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.add_handlers_to_logger"><code class="docutils literal notranslate"><span class="pre">add_handlers_to_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.configure_default_logger"><code class="docutils literal notranslate"><span class="pre">configure_default_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_filter"><code class="docutils literal notranslate"><span class="pre">get_filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_formatter"><code class="docutils literal notranslate"><span class="pre">get_formatter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_handler"><code class="docutils literal notranslate"><span class="pre">get_handler()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_log_level_map"><code class="docutils literal notranslate"><span class="pre">get_log_level_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_log_levels"><code class="docutils literal notranslate"><span class="pre">get_log_levels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#easylog.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demos/DEMO.html">Demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id1">[0.1.0] - 2026-02-11</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html#added">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#developer-installation">Developer installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#formatting">Formatting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#typing">Typing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#style">Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#docs">Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#releases-and-branching">Releases and Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#more">More</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">easylog</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">easylog</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/easylog.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="easylog">
+<h1>easylog<a class="headerlink" href="#easylog" title="Link to this heading"></a></h1>
+<section id="module-easylog">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-easylog" title="Link to this heading"></a></h2>
+<p>Easy logging for Python.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="easylog.EasyLogger">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">EasyLogger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#easylog.EasyLogger" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code></p>
+<p>The base logger class for <cite>easylog</cite>.</p>
+<p>An <cite>EasyLogger</cite> adds an intuitive interface to the <cite>logging</cite> library
+and makes logging easy. It also implements the standard
+<cite>logging.Logger</cite> interface for compatibility.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.__init__" title="Link to this definition"></a></dt>
+<dd><p>The base logger class for <cite>easylog</cite>.</p>
+<p>Lazily creates a logger that only becomes non-<cite>None</cite> once one
+of its <cite>log</cite> or <cite>configure_logger</cite> methods is called. Once
+one of those methods has been called, a logger is created with
+the specified configuration, with helpful defaults provided.</p>
+<p>Note that the <cite>easylog</cite> defaults for <cite>name</cite> (<cite>“logX”</cite>, where <cite>X</cite>
+is the cumulative number of <cite>EasyLogger</cite> instances created with
+a default name) and <cite>level</cite> (<cite>20</cite>) differ from those of
+<cite>logging.getLogger</cite> (<cite>None</cite> and <cite>30</cite>, respectively).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Name to apply to the logger. If
+<cite>None</cite>, uses the root logger. If <cite>NoDefault</cite>, uses
+<cite>“logX”</cite>, where <cite>X</cite> is the cumulative number of
+<cite>EasyLogger</cite> instances created with a default name.
+Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>level</strong> (<em>str</em><em> | </em><em>int</em><em>, </em><em>optional</em>) – Logging level to apply to the
+logger. Valid log levels include a log level string from
+the options provided by <cite>easylog.get_log_levels()</cite>, the
+<cite>int</cite> equivalents of those log levels as defined by the
+<cite>logging</cite> library, or any other <cite>int</cite>. Defaults to <cite>20</cite>.</p></li>
+<li><p><strong>handlers</strong> (<em>_HandlerSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_HandlerSpec</em><em>]</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Handler`s to add to the
+logger. Multiple handlers can be specified by providing
+a sequence of handler specifications. Specification of
+each handler is similar to when using the
+`easylog.get_handler</cite> interface, except if using
+keyword arguments, they must be wrapped into a <cite>dict</cite>
+and provided as the second item of a <cite>tuple</cite>, where the
+first item is the argument for <cite>core</cite>. Note that if
+<cite>None</cite>, a default <cite>logging.StreamHandler</cite> that logs to
+<cite>sys.stderr</cite> is created. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>formatter</strong> (<em>_FormatterSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of a <cite>logging.Formatter</cite> to add to all
+handlers created for the logger that do not have an
+alternative formatter specified. If <cite>NoDefault</cite>, no
+formatters are added. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>]</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Filter`s to add to the
+logger. Multiple filters can be specified by providing a
+sequence of filter specifications. Specification of each
+filter is the same as when using the
+`easylog.get_handler</cite> inteface.
+Defaults to <cite>()</cite> (no filters).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.addFilter">
+<span class="sig-name descname"><span class="pre">addFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.addFilter" title="Link to this definition"></a></dt>
+<dd><p>Add the specified filter to this handler.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.addHandler">
+<span class="sig-name descname"><span class="pre">addHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdlr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Handler</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.addHandler" title="Link to this definition"></a></dt>
+<dd><p>Add the specified handler to this logger.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.add_filters">
+<span class="sig-name descname"><span class="pre">add_filters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.add_filters" title="Link to this definition"></a></dt>
+<dd><p>Adds the <cite>logging.Filters</cite> specified
+by <cite>filters</cite> to the logger.</p>
+<p>If the logger has not yet been created, it will be created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>]</em>) – Specification of <cite>logging.Filters</cite> to add to logger</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.add_handlers">
+<span class="sig-name descname"><span class="pre">add_handlers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.add_handlers" title="Link to this definition"></a></dt>
+<dd><p>Adds the <cite>logging.Handlers</cite> specified
+by <cite>handlers</cite> to the logger.</p>
+<p>If the logger has not yet been created, it will be created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>handlers</strong> (<em>_HandlerSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_HandlerSpec</em><em>]</em>) – Specification of <cite>logging.Handlers</cite> to add to logger</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.callHandlers">
+<span class="sig-name descname"><span class="pre">callHandlers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogRecord</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.callHandlers" title="Link to this definition"></a></dt>
+<dd><p>Pass a record to all relevant handlers.</p>
+<p>Loop through all handlers for this logger and its parents in the
+logger hierarchy. If no handler was found, output a one-off error
+message to sys.stderr. Stop searching up the hierarchy whenever a
+logger with the “propagate” attribute set to zero is found - that
+will be the last logger whose handlers are called.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.critical">
+<span class="sig-name descname"><span class="pre">critical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.critical" title="Link to this definition"></a></dt>
+<dd><p>Log ‘msg % args’ with severity ‘CRITICAL’.</p>
+<p>To pass exception information, use the keyword argument exc_info with
+a true value, e.g.</p>
+<p>logger.critical(“Houston, we have a %s”, “major disaster”, exc_info=True)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.debug">
+<span class="sig-name descname"><span class="pre">debug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.debug" title="Link to this definition"></a></dt>
+<dd><p>Log ‘msg % args’ with severity ‘DEBUG’.</p>
+<p>To pass exception information, use the keyword argument exc_info with
+a true value, e.g.</p>
+<p>logger.debug(“Houston, we have a %s”, “thorny problem”, exc_info=True)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.error">
+<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.error" title="Link to this definition"></a></dt>
+<dd><p>Log ‘msg % args’ with severity ‘ERROR’.</p>
+<p>To pass exception information, use the keyword argument exc_info with
+a true value, e.g.</p>
+<p>logger.error(“Houston, we have a %s”, “major problem”, exc_info=True)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.exception">
+<span class="sig-name descname"><span class="pre">exception</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.exception" title="Link to this definition"></a></dt>
+<dd><p>Convenience method for logging an ERROR with exception information.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.fatal">
+<span class="sig-name descname"><span class="pre">fatal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.fatal" title="Link to this definition"></a></dt>
+<dd><p>Don’t use this method, use critical() instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogRecord</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">LogRecord</span></span></span><a class="headerlink" href="#easylog.EasyLogger.filter" title="Link to this definition"></a></dt>
+<dd><p>Determine if a record is loggable by consulting all the filters.</p>
+<p>The default is to allow the record to be logged; any filter can veto
+this by returning a false value.
+If a filter attached to a handler returns a log record instance,
+then that instance is used in place of the original log record in
+any further processing of the event by that handler.
+If a filter returns any other true value, the original log record
+is used in any further processing of the event by that handler.</p>
+<p>If none of the filters return false values, this method returns
+a log record.
+If any of the filters return a false value, this method returns
+a false value.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2: </span>Allow filters to be just callables.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.12: </span>Allow filters to return a LogRecord instead of
+modifying it in place.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.findCaller">
+<span class="sig-name descname"><span class="pre">findCaller</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#easylog.EasyLogger.findCaller" title="Link to this definition"></a></dt>
+<dd><p>Find the stack frame of the caller so that we can note the source
+file name, line number and function name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.getChild">
+<span class="sig-name descname"><span class="pre">getChild</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Logger</span></span></span><a class="headerlink" href="#easylog.EasyLogger.getChild" title="Link to this definition"></a></dt>
+<dd><p>Get a logger which is a descendant to this one.</p>
+<p>This is a convenience method, such that</p>
+<p>logging.getLogger(‘abc’).getChild(‘def.ghi’)</p>
+<p>is the same as</p>
+<p>logging.getLogger(‘abc.def.ghi’)</p>
+<p>It’s useful, for example, when the parent logger is named using
+__name__ rather than a literal string.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.getChildren">
+<span class="sig-name descname"><span class="pre">getChildren</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">Logger</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#easylog.EasyLogger.getChildren" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.getEffectiveLevel">
+<span class="sig-name descname"><span class="pre">getEffectiveLevel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#easylog.EasyLogger.getEffectiveLevel" title="Link to this definition"></a></dt>
+<dd><p>Get the effective level for this logger.</p>
+<p>Loop through this logger and its parents in the logger hierarchy,
+looking for a non-zero logging level. Return the first one found.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.handle">
+<span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogRecord</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.handle" title="Link to this definition"></a></dt>
+<dd><p>Call the handlers for the specified record.</p>
+<p>This method is used for unpickled records received from a socket, as
+well as those created locally. Logger-level filtering is applied.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.hasHandlers">
+<span class="sig-name descname"><span class="pre">hasHandlers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#easylog.EasyLogger.hasHandlers" title="Link to this definition"></a></dt>
+<dd><p>See if this logger has any handlers configured.</p>
+<p>Loop through all handlers for this logger and its parents in the
+logger hierarchy. Return True if a handler was found, else False.
+Stop searching up the hierarchy whenever a logger with the “propagate”
+attribute set to zero is found - that will be the last logger which
+is checked for the existence of handlers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.info">
+<span class="sig-name descname"><span class="pre">info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.info" title="Link to this definition"></a></dt>
+<dd><p>Log ‘msg % args’ with severity ‘INFO’.</p>
+<p>To pass exception information, use the keyword argument exc_info with
+a true value, e.g.</p>
+<p>logger.info(“Houston, we have a %s”, “notable problem”, exc_info=True)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.isEnabledFor">
+<span class="sig-name descname"><span class="pre">isEnabledFor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#easylog.EasyLogger.isEnabledFor" title="Link to this definition"></a></dt>
+<dd><p>Is this logger enabled for level ‘level’?</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.log">
+<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'debug'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.log" title="Link to this definition"></a></dt>
+<dd><p>Log a message.</p>
+<p><em>Note that this function’s API differs from that of the
+`logging.Logger`’s `log` method: this function requires that
+`level` be provided as a keyword argument instead of as the
+first positional argument, and the `quiet` keyword argument
+is added.</em></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msg</strong> (<em>object</em>) – Message to log</p></li>
+<li><p><strong>*args</strong> (<em>Any</em>) – Arguments other than <cite>msg</cite> to pass to the
+<cite>loggingLogger</cite>’s <cite>log</cite> method. This might be used to
+provide variables to interpolate into <cite>msg</cite>.</p></li>
+<li><p><strong>level</strong> (<em>str</em><em> | </em><em>int</em><em>, </em><em>optional</em>) – Logging level to use if
+<cite>quiet</cite> is <cite>False</cite>. Valid log levels include a log level
+string from the options provided by
+<cite>easylog.get_log_levels()</cite>, the <cite>int</cite> equivalents of
+those log levels as defined by the <cite>logging</cite> library, or
+any other <cite>int</cite>. Overriden by the <cite>quiet</cite> argument if it
+is <cite>True</cite>. Defaults to <cite>“debug”</cite>.</p></li>
+<li><p><strong>quiet</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, forces the log to the
+<cite>logging.DEBUG</cite> level; otherwise, the <cite>level</cite> argument
+sets the log level. Defaults to <cite>False</cite>.</p></li>
+<li><p><strong>**kwargs</strong> (<em>Any</em>) – Keyword arguments to pass to the
+<cite>logging.Logger</cite>’s <cite>log</cite> method. This might be used to
+pass exception information.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.makeRecord">
+<span class="sig-name descname"><span class="pre">makeRecord</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lno</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ArgsType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_SysExcInfoType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sinfo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">LogRecord</span></span></span><a class="headerlink" href="#easylog.EasyLogger.makeRecord" title="Link to this definition"></a></dt>
+<dd><p>A factory method which can be overridden in subclasses to create
+specialized LogRecords.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.removeFilter">
+<span class="sig-name descname"><span class="pre">removeFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.removeFilter" title="Link to this definition"></a></dt>
+<dd><p>Remove the specified filter from this handler.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.removeHandler">
+<span class="sig-name descname"><span class="pre">removeHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdlr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Handler</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.removeHandler" title="Link to this definition"></a></dt>
+<dd><p>Remove the specified handler from this logger.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.setLevel">
+<span class="sig-name descname"><span class="pre">setLevel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.setLevel" title="Link to this definition"></a></dt>
+<dd><p>Set the logging level of this logger.  level must be an int or a str.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.set_formatter">
+<span class="sig-name descname"><span class="pre">set_formatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Formatter</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'%(asctime)s</span> <span class="pre">|</span> <span class="pre">%(levelname)s</span> <span class="pre">|</span> <span class="pre">%(message)s'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">datefmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatStyle</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'%'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaults</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.set_formatter" title="Link to this definition"></a></dt>
+<dd><p>Sets the formatter for the logger to the specified formatter.</p>
+<p>If <cite>fmt</cite> is a <cite>logging.Formatter</cite> already, a deep copy is used
+if <cite>copy</cite> is <cite>True</cite> and otherwise the original formatter; if a
+<cite>str</cite> or <cite>None</cite>, a new <cite>logging.Formatter</cite> is constructed
+configured according to <cite>fmt</cite> and the keyword arguments.</p>
+<p>This function follows the defaults of the <cite>logging.Formatter</cite>
+constructor except for the <cite>fmt</cite> string, which defaults to
+<cite>None</cite> in the <cite>logging.Formatter</cite> constructor but is set to a
+custom string here (
+<cite>“%(asctime)s | %(levelname)s | %(message)s”</cite>). See the
+<cite>logging.Formatter</cite> class for details about the arguments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fmt</strong> (<em>str</em><em> | </em><em>logging.Formatter</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – If a
+<cite>logging.Formatter</cite>, then the formatter to use a copy
+of; otherwise, the format string to pass to the
+<cite>logging.Formatter</cite> constructor. Defaults to
+<cite>“%(asctime)s | %(levelname)s | %(message)s”</cite>.</p></li>
+<li><p><strong>datefmt</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Date format string to pass
+to <cite>logging.Formatter</cite> constructor. Ignored if <cite>fmt</cite> is
+a <cite>logging.Formatter</cite>. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>style</strong> (<em>_FormatStyle</em><em>, </em><em>optional</em>) – Style format used by the
+format string. Ignored if <cite>fmt</cite> is a
+<cite>logging.Formatter</cite>. Defaults to <cite>“%”</cite>.</p></li>
+<li><p><strong>validate</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, the configuration is
+validated upon creation; otherwise, no validation
+occurs. Ignored if <cite>fmt</cite> is a <cite>logging.Formatter</cite>.
+Defaults to <cite>True</cite>.</p></li>
+<li><p><strong>defaults</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Default
+values for string variable interpolation. Ignored if
+<cite>fmt</cite> is a <cite>logging.Formatter</cite>. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, uses a deep copy of the
+original instance of <cite>fmt</cite>; otherwise, uses the
+original instance. Ignored if <cite>fmt</cite> is not a
+<cite>logging.Formatter</cite>. Defaults to <cite>False</cite>.</p></li>
+<li><p><strong>force</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, sets the formatter for
+handlers that already have a formatter configured;
+otherwise, only handlers without a formatter already set
+will have their formatter set. Defaults to <cite>False</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.warn">
+<span class="sig-name descname"><span class="pre">warn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.warn" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easylog.EasyLogger.warning">
+<span class="sig-name descname"><span class="pre">warning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exc_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_ExcInfoType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack_info</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stacklevel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.EasyLogger.warning" title="Link to this definition"></a></dt>
+<dd><p>Log ‘msg % args’ with severity ‘WARNING’.</p>
+<p>To pass exception information, use the keyword argument exc_info with
+a true value, e.g.</p>
+<p>logger.warning(“Houston, we have a %s”, “bit of a problem”, exc_info=True)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.add_filters_to_target">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">add_filters_to_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Handler</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Logger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.add_filters_to_target" title="Link to this definition"></a></dt>
+<dd><p>Adds the filters in <cite>filters</cite> to the <cite>logging.Handler</cite>
+or <cite>logging.Logger</cite> specified by <cite>target,</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<em>logging.Handler</em><em> | </em><em>logging.Logger</em>) – Handler or logger to
+add filters to</p></li>
+<li><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>]</em>) – Filters to add
+to target</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.add_handlers_to_logger">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">add_handlers_to_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.add_handlers_to_logger" title="Link to this definition"></a></dt>
+<dd><p>Adds the handlers in <cite>handlers</cite> to the specified <cite>logging.Logger</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>logger</strong> (<em>logging.Logger</em>) – Logger to add handlers to</p></li>
+<li><p><strong>handlers</strong> (<em>_HandlerSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_HandlerSpec</em><em>]</em>) – Handlers to
+add to logger</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.configure_default_logger">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">configure_default_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_LoggerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.configure_default_logger" title="Link to this definition"></a></dt>
+<dd><p>Configures the default logger used by <cite>easylogger</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>_NoDefaultType</em><em>|  </em><em>None</em><em>, </em><em>optional</em>) – Name to assign to
+default logger. If <cite>NoDefault</cite>, uses <cite>“easylogger”</cite>.
+Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>level</strong> (<em>int</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Logging level to assign
+to default logger and/or handler. If <cite>NoDefault</cite>, uses <cite>20</cite>.
+Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>handlers</strong> (<em>_HandlerSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_HandlerSpec</em><em>] </em><em>| </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Handler`s to add to the
+default logger. Multiple handlers can be specified by
+providing a sequence of handler specifications.
+Specification of each handler is similar to when using the
+`easylog.get_handler</cite> interface, except if using keyword
+arguments, they must be wrapped into a <cite>dict</cite> and provided
+as the second item of a <cite>tuple</cite>, where the first item is the
+argument for <cite>core</cite>. If <cite>NoDefault</cite>, then
+<cite>easylog.get_handler</cite> is called and its result used as
+<cite>handlers</cite>. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>formatter</strong> (<em>_FormatterSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of a <cite>logging.Formatter</cite> to add to all
+handlers created for the logger that do not have an
+alternative formatter specified. If <cite>NoDefault</cite>, then
+<cite>easylog.get_formatter</cite> is called and its result used as
+<cite>formatter</cite>. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>] </em><em>| </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Filter`s to add to the logger.
+Multiple filters can be specified by providing a sequence of
+filter specifications. Specification of each filter is the
+same as when using the `easylog.get_handler</cite> inteface. If
+<cite>NoDefault</cite>, then <cite>easylog.get_filter</cite> is called and its
+result used as <cite>filters</cite>. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>spec</strong> (<em>_LoggerSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – If not
+<cite>NoDefault</cite> and all other arguments are <cite>NoDefault</cite>, then
+the logger is created according to <cite>spec</cite>; otherwise, this
+parameter is ignored. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>force</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, the default logger will be
+reconfigured if it has already been configured; otherwise,
+the default logger will not be reconfigured. Ignored if the
+default logger has not already been configured.
+Defaults to <cite>False</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_filter">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Filter</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Filter</span></span></span><a class="headerlink" href="#easylog.get_filter" title="Link to this definition"></a></dt>
+<dd><p>Returns a <cite>logging.Filter</cite> configured
+according to the provided specifications.</p>
+<p>If <cite>filt</cite> is a <cite>logging.Filter</cite> already, a deep copy is returned if
+<cite>copy</cite> is <cite>True</cite> and otherwise the original filter; otherwise, a
+filter created with the argument <cite>filt</cite> is returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filt</strong> (<em>str</em><em> | </em><em>logging.Filter</em><em>, </em><em>optional</em>) – Specification of
+the filter</p></li>
+<li><p><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, returns a deep copy of the
+original instance of <cite>filt</cite>; otherwise, the original
+instance is returned. Ignored if <cite>fmt</cite> is not a
+<cite>logging.Formatter</cite>. Defaults to <cite>False</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>logging.Filter</em> – The specified <cite>logging.Filter</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_formatter">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_formatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Formatter</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'%(asctime)s</span> <span class="pre">|</span> <span class="pre">%(levelname)s</span> <span class="pre">|</span> <span class="pre">%(message)s'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">datefmt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatStyle</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'%'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaults</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Formatter</span></span></span><a class="headerlink" href="#easylog.get_formatter" title="Link to this definition"></a></dt>
+<dd><p>Returns a <cite>logging.Formatter</cite> configured
+according to the provided specifications.</p>
+<p>If <cite>fmt</cite> is a <cite>logging.Formatter</cite> already, a deep copy is returned
+if <cite>copy</cite> is <cite>True</cite> and otherwise the original formatter; if a <cite>str</cite>
+or <cite>None</cite>, a new <cite>logging.Formatter</cite> is constructed, configured
+according to <cite>fmt</cite> and the keyword arguments.</p>
+<p>This function follows the defaults of the <cite>logging.Formatter</cite>
+constructor except for the <cite>fmt</cite> string, which defaults to <cite>None</cite>
+in the <cite>logging.Formatter</cite> constructor but is set to a custom
+string here (<cite>“%(asctime)s | %(levelname)s | %(message)s”</cite>).
+See the <cite>logging.Formatter</cite> class for details about the arguments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>fmt</strong> (<em>str</em><em> | </em><em>logging.Formatter</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – If a
+<cite>logging.Formatter</cite>, then the formatter to return a copy of;
+otherwise, the format string to pass to the
+<cite>logging.Formatter</cite> constructor.
+Defaults to <cite>“%(asctime)s | %(levelname)s | %(message)s”</cite>.</p></li>
+<li><p><strong>datefmt</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Date format string to pass to
+<cite>logging.Formatter</cite> constructor. Ignored if <cite>fmt</cite> is a
+<cite>logging.Formatter</cite>. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>style</strong> (<em>_FormatStyle</em><em>, </em><em>optional</em>) – Style format used by the format
+string. Ignored if <cite>fmt</cite> is a <cite>logging.Formatter</cite>.
+Defaults to <cite>“%”</cite>.</p></li>
+<li><p><strong>validate</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, the configuration is
+validated upon creation; otherwise, no validation occurs.
+Ignored if <cite>fmt</cite> is a <cite>logging.Formatter</cite>.
+Defaults to <cite>True</cite>.</p></li>
+<li><p><strong>defaults</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>] </em><em>| </em><em>None</em><em>, </em><em>optional</em>) – Default values
+for string variable interpolation. Ignored if <cite>fmt</cite> is a
+<cite>logging.Formatter</cite>. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, returns a deep copy of the
+original instance of <cite>fmt</cite>; otherwise, returns the original
+instance. Ignored if <cite>fmt</cite> is not a <cite>logging.Formatter</cite>.
+Defaults to <cite>False</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>logging.Formatter</em> – The specified <cite>logging.Formatter</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_handler">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_StrOrPathLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_TextIOLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Handler</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'a'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'utf-8'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Handler</span></span></span><a class="headerlink" href="#easylog.get_handler" title="Link to this definition"></a></dt>
+<dd><p>Returns a <cite>logging.Handler</cite> configured
+according to the provided specifications.</p>
+<p>The configuration is done in two parts. First, a handler of the type
+specified by <cite>core</cite> is created. Then, that handler is configured
+according to any remaining arguments.</p>
+<p>The type of handler created is determined by the first item
+below that <cite>core</cite> matches:
+1.  If <cite>core</cite> is a <cite>logging.Handler</cite> already, a deep copy is</p>
+<blockquote>
+<div><p>created if <cite>copy</cite> is <cite>True</cite> and otherwise the original handler
+is used, in which case the handler is of the same type as <cite>core</cite></p>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>If <cite>core</cite> is <cite>None</cite>, a default <cite>logging.StreamHandler</cite> is
+created, which logs to <cite>sys.stderr</cite></p></li>
+<li><p>If <cite>core</cite> matches an existing <cite>logging.Handler</cite> by name, as
+checked by <cite>logging.getHandlerByName(core)</cite>, a deep copy is
+created if <cite>copy</cite> is <cite>True</cite> and otherwise the original handler
+is used, in which case the handler is of the same type as the
+matched handler</p></li>
+<li><p>If <cite>core</cite> is the string <cite>“stdout”</cite>, a default
+<cite>logging.StreamHandler</cite> is created, which logs to <cite>sys.stdout</cite></p></li>
+<li><p>If <cite>core</cite> is the string <cite>“stderr”</cite>, a default
+<cite>logging.StreamHandler</cite> is created, which logs to <cite>sys.stderr</cite></p></li>
+<li><p>If <cite>core</cite> is the string <cite>“null”</cite>, a default
+<cite>logging.NullHandler</cite> is created, which silences logging</p></li>
+<li><p>If <cite>core</cite> is a <cite>_StrOrPathLike</cite>, then the handler
+<cite>logging.FileHandler(filename=core)</cite> is created, which logs to
+the file <cite>core</cite></p></li>
+<li><p>If <cite>core</cite> is a <cite>_TextIOLike</cite>, then
+<cite>logging.StreamHandler(stream=core)</cite> is created, which logs to
+the stream <cite>core</cite></p></li>
+<li><p>At this point, <cite>core</cite> should have matched one of the options
+above, so if it hasn’t, a <cite>ValueError</cite> is raised</p></li>
+</ol>
+<p><em>Note that capitalization variants of the strings in items 4-6
+will also match the corresponding special string.</em></p>
+<p><em>Special strings include the following: `”stdout”`, `”stderr”`,
+`”null”`, and the name of any existing `logging.Handler`</em></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>core</strong> (<em>_StrOrPathLike</em><em> | </em><em>_TextIOLike</em><em> | </em><em>logging.Handler</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Specifies the core logger configuration, including type and
+required arguments for that type, as applicable. The type of
+handler created can be determined by the process defined
+above. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Name to assign to the created
+<cite>logging.Handler</cite>. If <cite>None</cite>, no name is assigned.
+Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>level</strong> (<em>int</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Log level to assign to the created
+<cite>logging.Handler</cite>. If <cite>None</cite>, no level is assigned.
+Defaults to <cite>20</cite>.</p></li>
+<li><p><strong>formatter</strong> (<em>_FormatterSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of a <cite>logging.Formatter</cite> to attach to the
+created handler. The specification is similar to using the
+<cite>easylog.get_formatter</cite> interface. If the value is a <cite>str</cite>
+or <cite>None</cite>, then a <cite>logging.Formatter</cite> is created with
+<cite>formatter</cite> as its format string; if a <cite>logging.Formatter</cite>,
+a deep copy of the provided formatter is created if <cite>copy</cite>
+is <cite>True</cite> and otherwise the original handler is used; and if
+a <cite>dict</cite>, it must contain entries for all desired
+non-default arguments to <cite>easylog.get_formatter</cite>. If
+<cite>NoDefault</cite>, then no formatter is attached to the handler.
+Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>]</em><em>, </em><em>optional</em>) – Specification of <cite>logging.Filter`s to attach to the created
+handler. If more than one filter is specified, then they are
+all added to the handler in order. Specification of each
+filter is similar to using the `easylog.get_filter</cite>
+interface, except this version supports passing either a
+<cite>Callable</cite> that takes a <cite>logging.LogRecord</cite> and returns
+either a <cite>bool</cite> or another <cite>logging.LogRecord</cite> or a class
+that implements a compatible <cite>filter</cite> method. If the value
+is a <cite>str</cite>, then a <cite>logging.Filter</cite> is created with the
+value as the argument; if a <cite>logging.Filter</cite>, a deep copy of
+the provided filter is is created; if a
+<cite>tuple[logging.Filter, bool]</cite>, a deep copy of the provided
+filter is created if the <cite>bool</cite> is <cite>True</cite> and otherwise the
+original filter is used; if a compatible <cite>Callable</cite> or class
+with <cite>filter</cite> method, it will be added as a filter directly.
+Defaults to <cite>()</cite> (no filters).</p></li>
+<li><p><strong>mode</strong> (<em>str</em><em>, </em><em>optional</em>) – Mode used to open the log file. Ignored if
+not creating a <cite>logging.FileHandler</cite>. Defaults to <cite>“a”</cite>.</p></li>
+<li><p><strong>encoding</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Encoding for the log file.
+Ignored if not creating a <cite>logging.FileHandler</cite>. Note that
+the default here does not match the <cite>logging</cite> default of
+<cite>None</cite>. Defaults to <cite>“utf-8”</cite>.</p></li>
+<li><p><strong>delay</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, the log file is not opened
+until a message is emitted; otherwise, the file is opened
+immediately upon handler creation. Ignored if not creating a
+<cite>logging.FileHandler</cite>. Defaults to <cite>False</cite>.</p></li>
+<li><p><strong>errors</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Determines how encoding errors
+are handled. Ignored if not creating a
+<cite>logging.FileHandler</cite>. Defaults to <cite>None</cite>.</p></li>
+<li><p><strong>copy</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, returns a deep copy of the
+original instance of <cite>core</cite>; otherwise, the original
+instance is returned. Ignored if <cite>core</cite> is not a
+<cite>logging.Handler</cite>. Defaults to <cite>False</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – Raised if <cite>core</cite> fails to specify a valid handler</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>logging.Handler</em> – The specified <cite>logging.Handler</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_log_level_map">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_log_level_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#easylog.get_log_level_map" title="Link to this definition"></a></dt>
+<dd><p>Returns a mapping of all valid log level strings to
+associated integer log levels, including custom log
+levels registered with the <cite>logging</cite> library.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><p><em>dict[str, int]</em> –</p>
+<dl class="simple">
+<dt>Mapping of all valid log level</dt><dd><p>strings to their associated integer log levels</p>
+</dd>
+</dl>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_log_levels">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_log_levels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#easylog.get_log_levels" title="Link to this definition"></a></dt>
+<dd><p>Returns the set of valid log level strings, including custom
+log levels registered with the <cite>logging</cite> library.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>set[str]</em> – List of valid log level strings</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.get_logger">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">get_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'log'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handlers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_HandlerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_HandlerSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FormatterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">_FilterSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">_FilterSpec</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Logger</span></span></span><a class="headerlink" href="#easylog.get_logger" title="Link to this definition"></a></dt>
+<dd><p>Returns a <cite>logging.Logger</cite> configured according
+to the provided specifications.</p>
+<p>Note that the <cite>easylog</cite> defaults for <cite>name</cite> (<cite>“log”</cite>) and <cite>level</cite>
+(<cite>20</cite>) differ from those of <cite>logging.getLogger</cite> (<cite>None</cite> and <cite>30</cite>,
+respectively).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>None</em><em>, </em><em>optional</em>) – Name to apply to the logger. If
+<cite>None</cite>, uses the root logger. Defaults to <cite>“log”</cite>.</p></li>
+<li><p><strong>level</strong> (<em>str</em><em> | </em><em>int</em><em>, </em><em>optional</em>) – Logging level to use if <cite>quiet</cite> is
+<cite>False</cite>. Valid log levels include a log level string from
+the options provided by <cite>easylog.get_log_levels()</cite>, the
+<cite>int</cite> equivalents of those log levels as defined by the
+<cite>logging</cite> library, or any other <cite>int</cite>. Defaults to <cite>20</cite>.</p></li>
+<li><p><strong>handlers</strong> (<em>_HandlerSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_HandlerSpec</em><em>]</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Handler`s to add to the
+logger. Multiple handlers can be specified by providing a
+sequence of handler specifications. Specification of each
+handler is similar to when using the `easylog.get_handler</cite>
+interface, except if using keyword arguments, they must be
+wrapped into a <cite>dict</cite> and provided as the second item of a
+<cite>tuple</cite>, where the first item is the argument for <cite>core</cite>.
+Defaults to <cite>()</cite> (no handlers).</p></li>
+<li><p><strong>formatter</strong> (<em>_FormatterSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of a <cite>logging.Formatter</cite> to add to all
+handlers created for the logger that do not have an
+alternative formatter specified. If <cite>NoDefault</cite>, no
+formatters are added. Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>filters</strong> (<em>_FilterSpec</em><em> | </em><em>Sequence</em><em>[</em><em>_FilterSpec</em><em>]</em><em>, </em><em>optional</em>) – Specification of any <cite>logging.Filter`s to add to the logger.
+Multiple filters can be specified by providing a sequence of
+filter specifications. Specification of each filter is the
+same as when using the `easylog.get_handler</cite> inteface.
+Defaults to <cite>()</cite> (no filters).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>logging.Logger</em> – The speficied <cite>logging.Logger</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="easylog.log">
+<span class="sig-prename descclassname"><span class="pre">easylog.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'debug'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_LoggerSpec</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">_NoDefaultType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;easylog._typing._NoDefaultType</span> <span class="pre">object&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#easylog.log" title="Link to this definition"></a></dt>
+<dd><p>Log a message using the default or a provided logger.</p>
+<p><em>Note that this function’s API differs from that of the
+`logging.Logger`’s `log` method: this function requires that
+`level` be provided as a keyword argument instead of as the
+first positional argument, and the `quiet` keyword argument
+is added. A logger to use can also be specified using either a
+`logging.Logger` instance or a logger specification.</em></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msg</strong> (<em>object</em>) – Message to log</p></li>
+<li><p><strong>*args</strong> (<em>Any</em>) – Arguments other than <cite>msg</cite> to pass to the
+<cite>loggingLogger</cite>’s <cite>log</cite> method. This might be used to
+provide variables to interpolate into <cite>msg</cite>.</p></li>
+<li><p><strong>level</strong> (<em>str</em><em> | </em><em>int</em><em>, </em><em>optional</em>) – Logging level to log message at.
+Valid log levels include a log level string from the options
+provided by <cite>easylog.get_log_levels()</cite>, the <cite>int</cite>
+equivalents of those log levels as defined by the <cite>logging</cite>
+library, or any other <cite>int</cite>. Overriden by the <cite>quiet</cite>
+argument if it is <cite>True</cite>. Defaults to <cite>“debug”</cite>.</p></li>
+<li><p><strong>quiet</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <cite>True</cite>, forces the log to the
+<cite>logging.DEBUG</cite> level; otherwise, the <cite>level</cite> argument sets
+the log level. Defaults to <cite>False</cite>.</p></li>
+<li><p><strong>logger</strong> (<em>logging.Logger</em><em> | </em><em>_LoggerSpec</em><em> | </em><em>_NoDefaultType</em><em>, </em><em>optional</em>) – Specification of the <cite>logging.Logger</cite> to use to log the
+message. If a <cite>logging.Logger</cite>, then that logger will be
+used; if the <cite>easylog</cite> default logger is still <cite>None</cite> at the
+time of calling, the default logger will be instantiated
+using <cite>logger</cite> as the <cite>spec</cite> argument to
+<cite>configure_default_logger</cite>, which uses the default
+configuration if <cite>logger</cite> is <cite>NoDefault</cite>; if <cite>NoDefault</cite>,
+the default logger will be used, and it will be instantiated
+with the defaults if it has not been already; and if the
+default logger has already been instantiated but <cite>logger</cite>
+is a <cite>_LoggerSpec</cite>, a separate logger will be created
+according to the specification and used to log the message.
+Defaults to <cite>NoDefault</cite>.</p></li>
+<li><p><strong>**kwargs</strong> (<em>Any</em>) – Keyword arguments to pass to the
+<cite>logging.Logger</cite>’s <cite>log</cite> method. This might be used to pass
+exception information.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="easylog" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="demos/DEMO.html" class="btn btn-neutral float-right" title="Demo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Danny Collinson.
+      <span class="lastupdated">Last updated on 2026-02-18 at 05:37 UTC.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

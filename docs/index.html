@@ -1,0 +1,287 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>easylog &mdash; easylog 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/easylog-favicon.ico"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="easylog" href="easylog.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search"  style="background: #ffffff" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            easylog
+              <img src="_static/easylog-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="easylog.html">easylog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="easylog.html#module-easylog">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.EasyLogger"><code class="docutils literal notranslate"><span class="pre">EasyLogger</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.__init__"><code class="docutils literal notranslate"><span class="pre">EasyLogger.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.addFilter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.addFilter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.addHandler"><code class="docutils literal notranslate"><span class="pre">EasyLogger.addHandler()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.add_filters"><code class="docutils literal notranslate"><span class="pre">EasyLogger.add_filters()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.add_handlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.add_handlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.callHandlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.callHandlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.critical"><code class="docutils literal notranslate"><span class="pre">EasyLogger.critical()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.debug"><code class="docutils literal notranslate"><span class="pre">EasyLogger.debug()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.error"><code class="docutils literal notranslate"><span class="pre">EasyLogger.error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.exception"><code class="docutils literal notranslate"><span class="pre">EasyLogger.exception()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.fatal"><code class="docutils literal notranslate"><span class="pre">EasyLogger.fatal()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.filter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.filter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.findCaller"><code class="docutils literal notranslate"><span class="pre">EasyLogger.findCaller()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.getChild"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getChild()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.getChildren"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getChildren()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.getEffectiveLevel"><code class="docutils literal notranslate"><span class="pre">EasyLogger.getEffectiveLevel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.handle"><code class="docutils literal notranslate"><span class="pre">EasyLogger.handle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.hasHandlers"><code class="docutils literal notranslate"><span class="pre">EasyLogger.hasHandlers()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.info"><code class="docutils literal notranslate"><span class="pre">EasyLogger.info()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.isEnabledFor"><code class="docutils literal notranslate"><span class="pre">EasyLogger.isEnabledFor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.log"><code class="docutils literal notranslate"><span class="pre">EasyLogger.log()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.makeRecord"><code class="docutils literal notranslate"><span class="pre">EasyLogger.makeRecord()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.removeFilter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.removeFilter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.removeHandler"><code class="docutils literal notranslate"><span class="pre">EasyLogger.removeHandler()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.setLevel"><code class="docutils literal notranslate"><span class="pre">EasyLogger.setLevel()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.set_formatter"><code class="docutils literal notranslate"><span class="pre">EasyLogger.set_formatter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.warn"><code class="docutils literal notranslate"><span class="pre">EasyLogger.warn()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="easylog.html#easylog.EasyLogger.warning"><code class="docutils literal notranslate"><span class="pre">EasyLogger.warning()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.add_filters_to_target"><code class="docutils literal notranslate"><span class="pre">add_filters_to_target()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.add_handlers_to_logger"><code class="docutils literal notranslate"><span class="pre">add_handlers_to_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.configure_default_logger"><code class="docutils literal notranslate"><span class="pre">configure_default_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_filter"><code class="docutils literal notranslate"><span class="pre">get_filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_formatter"><code class="docutils literal notranslate"><span class="pre">get_formatter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_handler"><code class="docutils literal notranslate"><span class="pre">get_handler()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_log_level_map"><code class="docutils literal notranslate"><span class="pre">get_log_level_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_log_levels"><code class="docutils literal notranslate"><span class="pre">get_log_levels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demos/DEMO.html">Demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id1">[0.1.0] - 2026-02-11</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html#added">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#developer-installation">Developer installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#formatting">Formatting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#typing">Typing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#style">Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#docs">Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#releases-and-branching">Releases and Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#more">More</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #ffffff" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">easylog</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">easylog</span></code></li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="easylog">
+<h1><code class="docutils literal notranslate"><span class="pre">easylog</span></code><a class="headerlink" href="#easylog" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">easylog</span></code> is a Python package for quick and easy logging.</p>
+<p>Check out the <strong><a class="reference external" href="https://dannycollinson.github.io/easylog">docs</a></strong> for in-depth information on <code class="docutils literal notranslate"><span class="pre">easylog</span></code>, see the <a class="reference external" href="https://dannycollinson.github.io/easylog/demos/DEMO.ipynb">demo</a> for a demonstration of the package’s functionality, or read below for how to get started!</p>
+<section id="quick-links">
+<h2>Quick Links<a class="headerlink" href="#quick-links" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://dannycollinson.github.io/easylog">Docs</a></p>
+<ul>
+<li><p><a class="reference external" href="https://dannycollinson.github.io/easylog/easylog.html#">API Reference</a></p></li>
+<li><p><a class="reference external" href="https://dannycollinson.github.io/easylog/demos/DEMO.html#">Demo</a></p></li>
+<li><p><a class="reference external" href="https://dannycollinson.github.io/easylog/CHANGELOG.html#">Changelog</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://github.com/DannyCollinson/easylog">GitHub</a></p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/DannyCollinson/easylog/issues">Issues</a></p></li>
+<li><p><a class="reference external" href="https://github.com/DannyCollinson/easylog/releases">Releases</a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>Installation is via PyPI. The exact command depends on your preferred package manager, but for <code class="docutils literal notranslate"><span class="pre">pip</span></code>, it’s:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>easylog
+</pre></div>
+</div>
+</section>
+<section id="quickstart">
+<h2>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h2>
+<p>Below is a one-minute introduction to <code class="docutils literal notranslate"><span class="pre">easylog</span></code>. For more detailed information, check out the <a class="reference external" href="https://dannycollinson.github.io/easylog/demos/DEMO.html#">demo notebook</a>.</p>
+<section id="import">
+<h3>Import<a class="headerlink" href="#import" title="Link to this heading"></a></h3>
+<p>You can import the package using:</p>
+<div class="highlight-py3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">easylog</span>
+</pre></div>
+</div>
+</section>
+<section id="log">
+<h3><code class="docutils literal notranslate"><span class="pre">log</span></code><a class="headerlink" href="#log" title="Link to this heading"></a></h3>
+<p>After import, you can immediately start logging with the default configuration using:</p>
+<div class="highlight-py3 notranslate"><div class="highlight"><pre><span></span><span class="n">easylog</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;I &lt;3 easylog!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="easylogger">
+<h3><code class="docutils literal notranslate"><span class="pre">EasyLogger</span></code><a class="headerlink" href="#easylogger" title="Link to this heading"></a></h3>
+<p>You can also use the <code class="docutils literal notranslate"><span class="pre">EasyLogger</span></code> class as follows:</p>
+<div class="highlight-py3 notranslate"><div class="highlight"><pre><span></span><span class="n">logger</span> <span class="o">=</span> <span class="n">easylog</span><span class="o">.</span><span class="n">EasyLogger</span><span class="p">()</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;I &lt;3 easylog!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="contributing">
+<h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h2>
+<p>Check out the <a class="reference external" href="https://dannycollinson.github.io/easylog/CONTRIBUTING.html#">Contributing Guide</a> or <code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.md</span></code> for details about contributing!</p>
+<p>If you come across any issues while using <code class="docutils literal notranslate"><span class="pre">easylog</span></code> or think of any features that you would like to see added, please let us know by creating a new <a class="reference external" href="https://github.com/DannyCollinson/easylog/issues">GitHub Issue</a>!</p>
+</section>
+<section id="help">
+<h2>Help<a class="headerlink" href="#help" title="Link to this heading"></a></h2>
+<p>If you have any questions about the package, you can refer to the <a class="reference external" href="https://dannycollinson.github.io/easylog">docs</a> and <a class="reference external" href="https://github.com/DannyCollinson/easylog">source code</a>.</p>
+<p>If you have questions that are still unanswered or run into any issues while using the package, please let us know by creating a new <a class="reference external" href="https://github.com/DannyCollinson/easylog/issues">GitHub Issue</a>.</p>
+</section>
+<section id="thanks-for-checking-out-easylog">
+<h2>Thanks for checking out <code class="docutils literal notranslate"><span class="pre">easylog</span></code>!<a class="headerlink" href="#thanks-for-checking-out-easylog" title="Link to this heading"></a></h2>
+</section>
+<section id="id1">
+<h2><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+</section>
+</section>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="easylog.html">easylog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="easylog.html#module-easylog">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.EasyLogger"><code class="docutils literal notranslate"><span class="pre">EasyLogger</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.add_filters_to_target"><code class="docutils literal notranslate"><span class="pre">add_filters_to_target()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.add_handlers_to_logger"><code class="docutils literal notranslate"><span class="pre">add_handlers_to_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.configure_default_logger"><code class="docutils literal notranslate"><span class="pre">configure_default_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_filter"><code class="docutils literal notranslate"><span class="pre">get_filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_formatter"><code class="docutils literal notranslate"><span class="pre">get_formatter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_handler"><code class="docutils literal notranslate"><span class="pre">get_handler()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_log_level_map"><code class="docutils literal notranslate"><span class="pre">get_log_level_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_log_levels"><code class="docutils literal notranslate"><span class="pre">get_log_levels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="easylog.html#easylog.log"><code class="docutils literal notranslate"><span class="pre">log()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="demos/DEMO.html">Demo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CHANGELOG.html#id1">[0.1.0] - 2026-02-11</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="CHANGELOG.html#added">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#developer-installation">Developer installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#formatting">Formatting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#typing">Typing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#style">Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#docs">Docs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#releases-and-branching">Releases and Branching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CONTRIBUTING.html#more">More</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="easylog.html" class="btn btn-neutral float-right" title="easylog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Danny Collinson.
+      <span class="lastupdated">Last updated on 2026-02-18 at 05:37 UTC.
+      </span></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

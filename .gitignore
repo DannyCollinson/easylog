@@ -4,7 +4,7 @@
 scratch/
 
 # Built documentation
-docs/
+# docs/
 
 # Pydoclint baseline
 .pydoclint-baseline.txt
